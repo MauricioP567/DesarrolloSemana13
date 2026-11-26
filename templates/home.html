@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="hero mb-4">
+    <h1 class="display-5 fw-bold"><i class="bi bi-cloud-check"></i> API RESTful UNCP</h1>
+    <p class="lead mb-0">Biblioteca Universitaria + TecnoMarket Perú · Django REST Framework</p>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-6">
+        <div class="card card-hover h-100 shadow-sm border-0" onclick="location.href='/biblioteca/'">
+            <div class="card-body">
+                <h3><i class="bi bi-book text-primary"></i> Biblioteca Central</h3>
+                <p class="text-muted">Catálogo de +50,000 libros, gestión de préstamos, usuarios y multas.</p>
+                <span class="badge bg-primary">API /api/libros/</span>
+                <span class="badge bg-success">Documentado con Swagger</span>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card card-hover h-100 shadow-sm border-0" onclick="location.href='/tienda/'">
+            <div class="card-body">
+                <h3><i class="bi bi-cart text-success"></i> TecnoMarket Perú</h3>
+                <p class="text-muted">E-commerce de productos tecnológicos con carrito, órdenes y reseñas.</p>
+                <span class="badge bg-success">API /api/ecommerce/productos/</span>
+                <span class="badge bg-warning text-dark">Carrito + Checkout</span>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

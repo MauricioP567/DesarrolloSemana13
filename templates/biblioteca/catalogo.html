@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+{% block title %}Catálogo Biblioteca{% endblock %}
+{% block content %}
+<h2 class="mb-3"><i class="bi bi-book"></i> Catálogo de la Biblioteca</h2>
+
+<div class="row mb-3 g-2">
+    <div class="col-md-5">
+        <input id="search" class="form-control" placeholder="Buscar por título o autor...">
+    </div>
+    <div class="col-md-3">
+        <input id="categoria" class="form-control" placeholder="Categoría (ej. Ingeniería)">
+    </div>
+    <div class="col-md-2">
+        <select id="disponible" class="form-select">
+            <option value="">Todos</option>
+            <option value="true">Disponibles</option>
+            <option value="false">Agotados</option>
+        </select>
+    </div>
+    <div class="col-md-2">
+        <select id="ordering" class="form-select">
+            <option value="-anio">Más recientes</option>
+            <option value="titulo">Título A-Z</option>
+            <option value="-stock">Mayor stock</option>
+        </select>
+    </div>
+</div>
+
+<div id="catalogo" class="row g-3"></div>
+<nav id="pager" class="mt-4"></nav>
+{% endblock %}
+
+{% block scripts %}
+<script>
+let page = 1;
+async function cargar() {
+    const params = new URLSearchParams({ page });
+    if (search.value) params.append('search', search.value);
+    if (categoria.value) params.append('categoria__nombre', categoria.value);
+    if (disponible.value) params.append('disponible', disponible.value);
+    params.append('ordering', ordering.value);
+
+    const data = await apiFetch(`/api/libros/?${params}`);
+    catalogo.innerHTML = data.results.map(l => `
+        <div class="col-md-4">
+            <div class="card card-hover h-100 shadow-sm border-0">
+                <div class="card-body">
+                    <span class="badge ${l.disponible ? 'badge-disponible' : 'badge-agotado'} mb-2">
+                        ${l.disponible ? 'Disponible' : 'Agotado'}
+                    </span>
+                    <h5 class="card-title">${l.titulo}</h5>
+                    <p class="text-muted small mb-1"><i class="bi bi-person"></i> ${l.autor.nombre}</p>
+                    <p class="text-muted small mb-1"><i class="bi bi-tag"></i> ${l.categoria.nombre}</p>
+                    <p class="text-muted small mb-2"><i class="bi bi-geo-alt"></i> ${l.ubicacion}</p>
+                    <p class="fw-bold text-primary">Stock: ${l.stock}</p>
+                </div>
+            </div>
+        </div>
+    `).join('');
+
+    // pager
+    const total = Math.ceil(data.count / 20);
+    pager.innerHTML = '';
+    for (let i = 1; i <= total && i <= 10; i++) {
+        const b = document.createElement('button');
+        b.className = `btn btn-sm ${i === page ? 'btn-primary' : 'btn-outline-primary'} me-1`;
+        b.textContent = i;
+        b.onclick = () => { page = i; cargar(); };
+        pager.appendChild(b);
+    }
+}
+
+['search','categoria','disponible','ordering'].forEach(id =>
+    document.getElementById(id).addEventListener('change', () => { page = 1; cargar(); })
+);
+document.getElementById('search').addEventListener('input', () => { page = 1; cargar(); });
+
+cargar();
+</script>
+{% endblock %}

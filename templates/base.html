@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}UNCP - API{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark bg-gradient-primary shadow-sm">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="/">
+            <i class="bi bi-mortarboard-fill"></i> UNCP · APIs Semana 13
+        </a>
+        <div class="navbar-nav ms-auto">
+            <a class="nav-link" href="/biblioteca/"><i class="bi bi-book"></i> Biblioteca</a>
+            <a class="nav-link" href="/tienda/"><i class="bi bi-cart"></i> TecnoMarket</a>
+            <a class="nav-link" href="/api/docs/" target="_blank"><i class="bi bi-file-code"></i> Swagger</a>
+        </div>
+    </div>
+</nav>
+
+<main class="container py-4">{% block content %}{% endblock %}</main>
+
+<footer class="text-center py-4 text-muted small">
+    © 2026 UNCP · Desarrollo de Aplicaciones Web (IS093A)
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/static/js/app.js"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>
